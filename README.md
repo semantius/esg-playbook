@@ -1,8 +1,8 @@
 # ESG Playbook
 
 Free ESG Management (ESG) playbook skill: give it to Meta Muse, Grok Bot or
-Claude Code and your agent builds it for you: ESG Metric, Metric Value, ESG
-Topic, Location, and more.
+Claude Code and your agent builds it for you: ESG Metric, ESG Metric Value,
+Department, ESG Topic, and more.
 
 Measure your footprint, hit your targets, and report with confidence. Your
 agent builds it as a module on
@@ -14,19 +14,17 @@ records, rules and permissions are yours.
 ## What you get
 
 A working ESG Management module. The common setup includes ESG data
-collection, Scope 1 and 2 emissions, ESG targets, ESG initiatives, Scope 3
-value chain emissions, Customer and rating questionnaires, ESG
-certifications, ESG policies.
+collection, Carbon footprint, ESG targets, Utility bill tracking, Framework
+disclosures.
 
-Common setup entities: ESG Metric, Metric Value, ESG Topic, Location,
-Reporting Period, Unit of Measure, Emission Activity, Emission Factor,
-Emission Source, ESG Target, ESG Initiative, ESG Questionnaire,
-Questionnaire Answer, ESG Certification, ESG Policy.
+Common setup entities: ESG Metric, ESG Metric Value, Department, ESG Topic,
+Location, Reporting Period, Activity Record, Emission Factor, Emission
+Source, GHG Inventory, ESG Target, Utility Bill, Utility Meter, Disclosure
+Requirement, Disclosure Response, ESG Report, Reporting Framework.
 
-Also available in the questionnaire: Reporting frameworks, Data requests to
-contributors, Emissions by more than one method, Framework disclosures,
-Metric breakdowns, Utility meters and bills, Reporting obligations, Standard
-answer library.
+Also available in the questionnaire: ESG initiatives, ESG questionnaires,
+Data requests, Metric breakdowns, Scope 3 emissions, Data review and
+approval, Materiality assessment, ESG policies.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module
