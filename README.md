@@ -14,17 +14,22 @@ records, rules and permissions are yours.
 ## What you get
 
 A working ESG Management module. The common setup includes ESG data
-collection, Carbon footprint, ESG targets, Utility bill tracking, Framework
-disclosures.
+collection, ESG targets, Scope 1 and 2 carbon footprint, ESG framework
+disclosures, ESG initiatives, Data collection assignments, ESG
+questionnaires, Materiality assessment, Utility bill tracking, ESG policies.
 
 Common setup entities: ESG Metric, ESG Metric Value, Department, ESG Topic,
-Location, Reporting Period, Activity Record, Emission Factor, Emission
-Source, GHG Inventory, ESG Target, Utility Bill, Utility Meter, Disclosure
-Requirement, Disclosure Response, ESG Report, Reporting Framework.
+Location, Reporting Period, ESG Target, Emission Activity Data, Emission
+Factor, Emission Source, GHG Inventory, Disclosure Requirement, Disclosure
+Response, ESG Report, Reporting Framework, ESG Initiative, ESG Data Request,
+Metric Assignment, ESG Questionnaire, Questionnaire Question, Customer, ESG
+Topic Rating, Materiality Assessment, Utility Bill, Utility Meter, ESG
+Policy.
 
-Also available in the questionnaire: ESG initiatives, ESG questionnaires,
-Data requests, Metric breakdowns, Scope 3 emissions, Data review and
-approval, Materiality assessment, ESG policies.
+Also available in the questionnaire: ESG risks and opportunities, Supplier
+ESG assessments, Metric breakdowns, Scope 3 emissions, Sustainability
+certifications, Data review and approval, ESG answer library, Interim
+targets.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module

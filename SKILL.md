@@ -4,12 +4,14 @@ description: >-
   Build a free ESG Management (ESG) module on Semantius. Use for requests to
   build an ESG, sustainability reporting, carbon accounting or emissions
   tracking system, in any wording. Typical entities: ESG Metric, ESG Metric
-  Value, Department, ESG Topic, Location, Reporting Period, Activity Record,
-  Emission Factor, Emission Source, GHG Inventory, ESG Target, Utility Bill,
-  Utility Meter, Disclosure Requirement, Disclosure Response, ESG Report,
-  Reporting Framework. Agent-first system of record: entities, relationships,
-  roles, permissions, rules and business logic, from a data model driven by
-  metadata.
+  Value, Department, ESG Topic, Location, Reporting Period, ESG Target,
+  Emission Activity Data, Emission Factor, Emission Source, GHG Inventory,
+  Disclosure Requirement, Disclosure Response, ESG Report, Reporting
+  Framework, ESG Initiative, ESG Data Request, Metric Assignment, ESG
+  Questionnaire, Questionnaire Question, Customer, ESG Topic Rating,
+  Materiality Assessment, Utility Bill, Utility Meter, ESG Policy. Agent-first
+  system of record: entities, relationships, roles, permissions, rules and
+  business logic, from a data model driven by metadata.
 ---
 
 # ESG Playbook
@@ -20,46 +22,53 @@ Whether it already exists on the user's instance is unknown until the
 module-exists check below. If it exists, extend it. If it does not
 exist, build it new.
 
-Features. The core feature is always included. Common features are included
-in the common setup. Also available features are included only when the user
-chooses them in the questionnaire. Every entity and enum belongs to every
-feature that needs it and is built once, when at least one of its features
-is included, adjusted only by naming rules and by deduplication against the
-user's instance.
+Features. The core features are always included. Common features are
+included in the common setup. Also available features are included only when
+the user chooses them in the questionnaire. Every entity and enum belongs to
+every feature that needs it and is built once, when at least one of its
+features is included, adjusted only by naming rules and by deduplication
+against the user's instance.
 
 **Core:**
 
 - ESG data collection. Entities: ESG Metric, ESG Metric Value, Department,
-  ESG Topic, Location, Reporting Period. Enums: ESG Pillar, Unit of Measure.
+  ESG Topic, Location, Reporting Period. Enums: ESG Category, Unit of Measure.
+- ESG targets. Entities: ESG Target, ESG Metric, ESG Metric Value.
+- Scope 1 and 2 carbon footprint. Entities: Emission Activity Data, Emission
+  Factor, Emission Source, GHG Inventory, Location, Reporting Period. Enums:
+  Emission Scope, Emission Source Type, Fuel Type, Unit of Measure.
 
 **Common:**
 
-- Carbon footprint. Entities: Activity Record, Emission Factor, Emission
-  Source, GHG Inventory, Location, Reporting Period. Enums: Emission Scope,
-  Emission Source Type, Fuel Type, Unit of Measure.
-- ESG targets. Entities: ESG Target, ESG Metric, ESG Metric Value.
-- Utility bill tracking. Entities: Utility Bill, Utility Meter, Location.
-  Enums: Utility Type.
-- Framework disclosures. Entities: Disclosure Requirement, Disclosure
+- ESG framework disclosures. Entities: Disclosure Requirement, Disclosure
   Response, ESG Report, Reporting Framework, ESG Metric, ESG Metric Value,
   Reporting Period.
+- ESG initiatives. Entities: ESG Initiative, ESG Target. Enums: Initiative
+  Category.
+- Data collection assignments. Entities: ESG Data Request, Metric
+  Assignment, Department, ESG Metric, Location, Reporting Period.
+- ESG questionnaires. Entities: ESG Questionnaire, Questionnaire Question,
+  Customer.
+- Materiality assessment. Entities: ESG Topic Rating, Materiality
+  Assessment, ESG Topic. Enums: ESG Category.
+- Utility bill tracking. Entities: Utility Bill, Utility Meter, Location.
+  Enums: Unit of Measure, Utility Type.
+- ESG policies. Entities: ESG Policy.
 
 **Also available:**
 
-- ESG initiatives. Entities: ESG Initiative, ESG Target. Enums: Initiative
-  Category.
-- ESG questionnaires. Entities: ESG Questionnaire, Questionnaire Question,
-  Customer.
-- Data requests. Entities: Data Request, Metric Assignment, Department, ESG
-  Metric, Location, Reporting Period.
-- Metric breakdowns. Entities: Metric Dimension, Metric Value Breakdown,
-  Dimension Value, ESG Metric, ESG Metric Value.
-- Scope 3 emissions. Entities: Scope 3 Category, Activity Record, Emission
-  Factor, GHG Inventory. Enums: Unit of Measure.
+- ESG risks and opportunities. Entities: ESG Risk. Enums: ESG Risk Type.
+- Supplier ESG assessments. Entities: Supplier ESG Assessment, Supplier.
+- Metric breakdowns. Entities: Metric Dimension, Metric Value Breakdown, ESG
+  Metric, ESG Metric Value, Metric Dimension Value.
+- Scope 3 emissions. Entities: Scope 3 Category, Emission Activity Data,
+  Emission Factor, GHG Inventory, Reporting Period.
+- Sustainability certifications. Entities: Sustainability Certification,
+  Location.
 - Data review and approval. Entities: Data Review, ESG Metric Value.
-- Materiality assessment. Entities: Materiality Assessment, Topic Rating,
-  ESG Topic. Enums: ESG Pillar.
-- ESG policies. Entities: ESG Policy.
+- ESG answer library. Entities: Standard ESG Answer, Customer, ESG
+  Questionnaire, Questionnaire Question.
+- Interim targets. Entities: Interim Target, ESG Target.
 
 **Automations and requirements (not part of the build):**
 
@@ -72,17 +81,18 @@ during the build. Step 5 writes them down for the user.
 
 - ESG data collection: integration, bring in workforce, safety, finance
   and energy figures from the systems that hold them.
-- Carbon footprint: automation, when an activity record is saved,
-  calculate its emissions with the matching emission factor.
+- Scope 1 and 2 carbon footprint: automation, when an activity record is
+  saved, calculate its emissions with the matching emission factor.
+- Data collection assignments: automation, when a reporting period opens,
+  create a data request for every metric assignment.
 - Utility bill tracking: integration, bring in bills and meter readings
   from the utilities or a utility data service.
-- Data requests: automation, when a reporting period opens, create a data
-  request for every metric assignment.
+- Supplier ESG assessments: integration, keep the supplier list in sync
+  with the purchasing or accounting system.
 - Metric breakdowns: integration, bring in workforce figures by group from
   the HR system.
 - Scope 3 emissions: integration, bring in spend, travel and freight
-  records from the accounting and travel systems. When an activity record is
-  saved, calculate its emissions with the matching emission factor.
+  records from the accounting and travel systems.
 
 **On request:**
 
@@ -91,81 +101,86 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Electricity grid regions. Entities: Activity Record, Emission Factor,
-  Grid Region, Location.
-- Fuel and energy unit conversions. Entities: Activity Record, Emission
-  Factor, Unit Conversion.
+- ESG ratings. Entities: ESG Rating, ESG Rating Agency.
+- ESG regulation tracking. Entities: ESG Regulation, Regulatory Filing.
+- Waste tracking. Entities: Location, Waste Pickup.
+- ESG committee. Entities: ESG Committee, ESG Committee Meeting, ESG
+  Committee Member.
+- Renewable energy certificates. Entities: Certificate Allocation,
+  Emission Activity Data, Renewable Energy Certificate.
 - Cross-framework mapping. Entities: Disclosure Requirement, ESG Metric,
   Metric Requirement Mapping, Reporting Framework.
-- Emission factor sets. Entities: Emission Factor, Emission Factor Set.
-- ESG risks and opportunities. Entities: ESG Risk.
-- Waste tracking. Entities: Location, Waste Pickup.
-- Emissions by individual gas. Entities: Activity Record, Calculated
-  Emission, Emission Factor, Greenhouse Gas.
-- Estimates for missing data. Entities: ESG Metric Value, Estimation
-  Factor.
-- Goal progress updates. Entities: ESG Target, Goal Progress Update.
-- Sustainability certifications. Entities: Location, Sustainability
-  Certification.
-- ESG answer library. Entities: ESG Questionnaire, Questionnaire Question,
-  Standard Answer.
-- ESG ratings. Entities: ESG Rating, Rating Agency.
-- Initiative status updates. Entities: ESG Initiative, Initiative Status
+- ESG target progress updates. Entities: ESG Target, ESG Target Progress
   Update.
-- Interim targets. Entities: ESG Target, Interim Target.
-- Location groups. Entities: Location, Location Group, Location Group
-  Member.
-- Renewable energy certificates. Entities: Activity Record, Certificate
-  Allocation, Renewable Energy Certificate.
-- Supplier ESG assessments. Entities: Supplier, Supplier ESG Assessment.
-- Supplier questionnaires. Entities: Supplier, Supplier Answer, Supplier
-  ESG Assessment, Supplier Question, Supplier Questionnaire.
-- Sustainability report drafting. Entities: ESG Report, Report Section.
-- Water tracking. Entities: Location, Water Source, Water Use Record.
-- Stakeholder materiality surveys. Entities: ESG Topic, Materiality
-  Assessment, Materiality Survey, Materiality Survey Response, Stakeholder
-  Group.
-- Employee commuting surveys. Entities: Activity Record, Commuting Survey,
-  Commuting Survey Response, Emission Factor.
-- ESG committee. Entities: Committee Meeting, Committee Member, ESG
-  Committee.
-- ESG regulation tracking. Entities: ESG Regulation, Regulatory Filing.
-- Initiative savings and costs. Entities: ESG Initiative, Initiative
-  Result.
-- Stakeholder engagement. Entities: ESG Topic, Stakeholder Engagement,
-  Stakeholder Group.
-- Utility accounts. Entities: Utility Account, Utility Bill, Utility
-  Meter.
-- Legal entity consolidation. Entities: Legal Entity, Location, Ownership
-  Interest.
-- Building energy ratings. Entities: Building Energy Rating, Location.
-- Carbon credits. Entities: Carbon Credit Project, Carbon Credit Purchase.
-- Climate scenario analysis. Entities: Climate Scenario, Climate Scenario
-  Result, ESG Risk.
-- Emission reduction scenarios. Entities: ESG Target, Reduction Measure,
-  Reduction Scenario.
-- Environmental claims. Entities: Environmental Claim.
+- Sustainability report drafting. Entities: ESG Report, Report Section,
+  Reporting Framework.
+- Materiality surveys. Entities: ESG Topic, Materiality Assessment,
+  Materiality Survey, Materiality Survey Response, Stakeholder Group.
 - External assurance. Entities: Assurance Engagement, Assurance Finding,
   ESG Metric Value, ESG Report, Reporting Period.
-- Peer benchmarking. Entities: ESG Metric, Peer Company, Peer Metric
-  Value.
-- Product carbon footprints. Entities: Emission Factor, Footprint
-  Component, Product, Product Carbon Footprint.
-- Restatements. Entities: ESG Metric Value, GHG Inventory, Restatement.
-- Stakeholder contacts. Entities: Stakeholder, Stakeholder Engagement,
+- Legal entities and ownership shares. Entities: Legal Entity, Location,
+  Ownership Interest.
+- Initiative status updates. Entities: ESG Initiative, Initiative Status
+  Update.
+- Stakeholder engagement log. Entities: ESG Topic, Stakeholder Engagement,
   Stakeholder Group.
+- Carbon credits. Entities: Carbon Credit Project, Carbon Credit Purchase.
+- Charitable donations. Entities: Donation, Nonprofit.
+- Disclosure sign-off. Entities: Disclosure Approval, Disclosure Response,
+  ESG Report.
+- Environmental claims. Entities: Environmental Claim.
+- Initiative savings tracking. Entities: ESG Initiative, Initiative
+  Result, Reporting Period.
+- Location groups. Entities: Location, Location Group, Location Group
+  Member.
+- Peer benchmarking. Entities: Peer Company, Peer Metric Value.
+- Supplier emissions data. Entities: Emission Activity Data, Scope 3
+  Category, Supplier, Supplier Emissions Report.
+- Supplier ESG questionnaires. Entities: Supplier, Supplier ESG Answer,
+  Supplier ESG Assessment, Supplier ESG Question, Supplier ESG
+  Questionnaire.
+- Building energy benchmarking. Entities: Building Energy Score, Location.
+- Emission reduction scenarios. Entities: ESG Target, Emission Reduction
+  Scenario, Scenario Initiative.
+- Employee commuting survey. Entities: Commuting Survey, Commuting Survey
+  Response, Emission Activity Data, Emission Factor.
+- Water use tracking. Entities: Location, Water Source, Water Use Record.
+- Employee volunteering. Entities: Nonprofit, Volunteer Event, Volunteer
+  Hours.
+- Estimates for missing data. Entities: ESG Metric Value, Estimation
+  Factor, Location.
+- Initiative programs. Entities: ESG Initiative, ESG Program.
+- Periodic ESG risk reviews. Entities: ESG Risk, ESG Risk Review.
+- Public ESG commitments. Entities: ESG Commitment.
+- Site targets. Entities: ESG Metric, ESG Metric Value, ESG Target,
+  Location, Site Target.
 - Supplier corrective actions. Entities: Supplier, Supplier Corrective
   Action, Supplier ESG Assessment.
-- Supplier emissions data. Entities: Activity Record, Scope 3 Category,
-  Supplier, Supplier Emissions Report.
-- Waste streams. Entities: Location, Waste Pickup, Waste Stream.
-- Committee decision tracking. Entities: Committee Decision, Committee
-  Meeting, ESG Committee.
-- Financed emissions. Entities: Financed Emissions Record, Portfolio
+- Emissions restatements. Entities: Emissions Restatement, GHG Inventory.
+- Product carbon footprints. Entities: Emission Factor, Footprint
+  Component, Product, Product Carbon Footprint.
+- Climate scenario analysis. Entities: Climate Scenario, Climate Scenario
+  Impact, ESG Risk.
+- Financed emissions. Entities: Investment Emissions, Portfolio
   Investment.
-- Partial carbon credit retirement. Entities: Carbon Credit Purchase,
-  Carbon Credit Retirement.
 - Supplier emission targets. Entities: Supplier, Supplier Emission Target.
+- Assurance providers. Entities: Assurance Engagement, Assurance Provider.
+- Carbon credit allocations. Entities: Carbon Credit Allocation, Carbon
+  Credit Purchase, GHG Inventory.
+- Emission factor sets. Entities: Emission Factor, Emission Factor Set.
+- ESG committee decisions. Entities: ESG Committee, ESG Committee
+  Decision, ESG Committee Meeting.
+- Grid regions. Entities: Emission Factor, Grid Region, Location.
+- Materiality survey questions. Entities: Materiality Survey, Materiality
+  Survey Question, Materiality Survey Response.
+- Stakeholder directory. Entities: Stakeholder, Stakeholder Group.
+- Unit conversions. Entities: Emission Activity Data, Emission Factor,
+  Unit Conversion.
+- Utility accounts. Entities: Location, Utility Account, Utility Bill,
+  Utility Meter.
+- Waste streams. Entities: Location, Waste Pickup, Waste Stream.
+- Yearly Scope 3 screening. Entities: GHG Inventory, Scope 3 Category,
+  Scope 3 Screening.
 
 **Related domains:**
 
@@ -178,8 +193,8 @@ to it.
 - Human Resources (Department, Legal Entity, Location)
 - Procurement and Supplier Management (Department, Supplier)
 - Enterprise Risk Management
-- Accounting and Financial Reporting (Customer, Department, Legal Entity,
-  Location, Supplier)
+- Financial Management (Customer, Department, Legal Entity, Location,
+  Supplier)
 - Corporate Giving and Volunteering
 - Facility Management (Location)
 - Ethics and Compliance
@@ -260,23 +275,23 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Electricity grid regions, Fuel and energy unit conversions,
-   Cross-framework mapping, Emission factor sets, ESG risks and
-   opportunities and 40 more. Just ask if you want to see the full list."
-   This is information, not a question.
+   ESG ratings, ESG regulation tracking, Waste tracking, ESG committee,
+   Renewable energy certificates and 44 more. Just ask if you want to see
+   the full list." This is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core feature and the common features (Carbon footprint, ESG targets,
-   Utility bill tracking, Framework disclosures), and apply any feature
-   choices already named in the request. Also available features (ESG
-   initiatives, ESG questionnaires, Data requests, Metric breakdowns, Scope
-   3 emissions, Data review and approval, Materiality assessment, ESG
-   policies) are included only when the request or questionnaire chooses
-   them.
+   core features and the common features (ESG framework disclosures, ESG
+   initiatives, Data collection assignments, ESG questionnaires, Materiality
+   assessment, Utility bill tracking, ESG policies), and apply any feature
+   choices already named in the request. Also available features (ESG risks
+   and opportunities, Supplier ESG assessments, Metric breakdowns, Scope 3
+   emissions, Sustainability certifications, Data review and approval, ESG
+   answer library, Interim targets) are included only when the request or
+   questionnaire chooses them.
 
    If the user chooses the questionnaire, ask which features to include, in
-   two messages. The core feature is always included and is not listed. List
-   the common features with the entities each holds, say "We recommend
+   two messages. The core features are always included and are not listed.
+   List the common features with the entities each holds, say "We recommend
    including all of these" and ask whether the user wants them all. The
    reply is "all", "none" or the features the user wants. After the answer,
    list the also available features the same way, without a recommendation,
