@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "ESG Management";
 const MODULE_SLUG = "esg";
-const KEY_ENTITIES: string[] = ["ESG Metric","ESG Metric Value","Department","ESG Topic","Location","Reporting Period","ESG Target","Emission Activity Data","Emission Factor","Emission Source","GHG Inventory","Disclosure Requirement","Disclosure Response","ESG Report","Reporting Framework","ESG Initiative","ESG Data Request","Metric Assignment","ESG Questionnaire","Questionnaire Question","Customer","ESG Topic Rating","Materiality Assessment","Utility Bill","Utility Meter","ESG Policy","ESG Risk","Supplier ESG Assessment","Supplier","Metric Dimension","Metric Value Breakdown","Metric Dimension Value","Scope 3 Category","Sustainability Certification","Data Review","Standard ESG Answer","Interim Target"];
+const KEY_ENTITIES: string[] = ["Metric Values","Metrics","ESG Topics","Locations","Reporting Periods","Activity Records","Emission Factors","Emission Sources","Targets","Disclosure Requirements","Disclosure Responses","Frameworks","Disclosures","Initiatives","Data Requests","Departments","Questionnaire Answers","Questionnaires","Customers","Materiality Assessments","Topic Ratings","Utility Bills","Utility Accounts","ESG Policies","ESG Risks","Supplier Assessments","Suppliers","Certifications","ESG Ratings","Breakdown Categories","Dimensions","Breakdown Values","Standard Answers","Interim Targets","Regulations"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {

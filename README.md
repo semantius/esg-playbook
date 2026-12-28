@@ -1,8 +1,8 @@
 # ESG Playbook
 
 Free ESG Management (ESG) playbook skill: give it to Meta Muse, Grok Bot or
-Claude Code and your agent builds it for you: ESG Metric, ESG Metric Value,
-Department, ESG Topic, and more.
+Claude Code and your agent builds it for you: Metric Values, Metrics, ESG
+Topics, Locations, and more.
 
 Measure your footprint, hit your targets, and report with confidence. Your
 agent builds it as a module on
@@ -13,23 +13,21 @@ records, rules and permissions are yours.
 
 ## What you get
 
-A working ESG Management module. The common setup includes ESG data
-collection, ESG targets, Scope 1 and 2 carbon footprint, ESG framework
-disclosures, ESG initiatives, Data collection assignments, ESG
-questionnaires, Materiality assessment, Utility bill tracking, ESG policies.
+A working ESG Management module. The common setup includes ESG metrics,
+Carbon accounting, Targets, Framework disclosures, Initiatives, Data
+requests, Customer questionnaires, Materiality assessment, Utility bills,
+ESG policies.
 
-Common setup entities: ESG Metric, ESG Metric Value, Department, ESG Topic,
-Location, Reporting Period, ESG Target, Emission Activity Data, Emission
-Factor, Emission Source, GHG Inventory, Disclosure Requirement, Disclosure
-Response, ESG Report, Reporting Framework, ESG Initiative, ESG Data Request,
-Metric Assignment, ESG Questionnaire, Questionnaire Question, Customer, ESG
-Topic Rating, Materiality Assessment, Utility Bill, Utility Meter, ESG
-Policy.
+Common setup entities: Metric Values, Metrics, ESG Topics, Locations,
+Reporting Periods, Activity Records, Emission Factors, Emission Sources,
+Targets, Disclosure Requirements, Disclosure Responses, Frameworks,
+Disclosures, Initiatives, Data Requests, Departments, Questionnaire Answers,
+Questionnaires, Customers, Materiality Assessments, Topic Ratings, Utility
+Bills, Utility Accounts, ESG Policies.
 
-Also available in the questionnaire: ESG risks and opportunities, Supplier
-ESG assessments, Metric breakdowns, Scope 3 emissions, Sustainability
-certifications, Data review and approval, ESG answer library, Interim
-targets.
+Also available in the questionnaire: ESG risks, Supplier assessments,
+Certifications, ESG ratings, Metric breakdowns, Standard answers, Interim
+targets, Regulations.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module
